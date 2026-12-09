@@ -11,7 +11,7 @@ const ideas = [
 
 let shown = [...ideas].slice(0, 6);
 let saved = JSON.parse(localStorage.getItem("capstone-saved") || "[]");
-let aiEnabled = false;
+let aiEnabled = true;
 const list = document.querySelector("#idea-list");
 const savedList = document.querySelector("#saved-list");
 
@@ -40,7 +40,8 @@ function toggleSaved(idea) {
 document.querySelector("#idea-form").addEventListener("submit", event => {
   event.preventDefault();
   const preferences = { interest: document.querySelector("#interest").value, industry: document.querySelector("#industry").value, level: document.querySelector("#level").value, team: document.querySelector("#team").value };
-  if (aiEnabled) return generateWithAgents(preferences);
+  const key = document.querySelector("#gemini-key").value.trim();
+  if (key || aiEnabled) return generateWithAgents(preferences, key);
   filterLocalIdeas(preferences);
 });
 
@@ -51,12 +52,13 @@ function filterLocalIdeas({ interest, industry }) {
   renderIdeas(); document.querySelector("#results").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-async function generateWithAgents(preferences) {
+async function generateWithAgents(preferences, key) {
   const button = document.querySelector("#idea-form button[type=submit]");
   button.disabled = true; button.innerHTML = "The idea team is thinking…";
   document.querySelector("#results-title").textContent = "Researching your shortlist…";
   try {
-    const response = await fetch("/api/generate-ideas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(preferences) });
+    const headers = { "Content-Type": "application/json" }; if (key) headers["x-gemini-api-key"] = key;
+    const response = await fetch("/api/generate-ideas", { method: "POST", headers, body: JSON.stringify(preferences) });
     if (!response.ok) throw new Error("Agent run failed");
     const result = await response.json();
     shown = result.ideas; document.querySelector("#results-title").textContent = "Your agent-reviewed shortlist"; renderIdeas(); document.querySelector("#results").scrollIntoView({ behavior: "smooth", block: "start" });
