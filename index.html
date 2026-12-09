@@ -24,7 +24,7 @@
       <section class="hero shell">
         <div class="eyebrow"><span class="pulse-dot"></span> Your next big build starts here</div>
         <h1>Find a capstone<br /><em>worth building.</em></h1>
-        <p class="hero-copy">A focused idea studio for IT and computer science students. Tell us what you care about and we’ll surface projects that are ambitious, useful, and actually doable.</p>
+        <p class="hero-copy">A focused idea studio for IT and computer science students. Tell us what you care about and our agents will research current projects, datasets, and industry needs to surface ideas that are useful and doable.</p>
       </section>
 
       <section class="workspace shell" aria-label="Capstone idea generator">
@@ -53,6 +53,13 @@
               <option value="environment">Environment</option>
             </select>
 
+            <label for="innovation">How should the idea innovate?</label>
+            <select id="innovation">
+              <option value="either">Surprise me: new ideas or improvements</option>
+              <option value="new">Create a new concept</option>
+              <option value="improve">Improve an existing solution</option>
+            </select>
+
             <div class="form-row">
               <div>
                 <label for="level">Your comfort level</label>
@@ -71,12 +78,10 @@
                 </select>
               </div>
             </div>
-            <label for="gemini-key">Your Gemini API key <span class="optional">optional · local only</span></label>
-            <input id="gemini-key" type="password" autocomplete="off" placeholder="AIza…" />
-            <p class="key-note">Used for this request only. It is not saved.</p>
             <button class="primary-button" type="submit">Generate ideas <span>→</span></button>
           </form>
-          <div class="agent-note"><span class="sparkle">✦</span><span><strong>Three perspectives, one shortlist.</strong><br />Ideas are generated, researched, and checked for feasibility.</span></div>
+          <p class="service-status" id="service-status" role="status">Checking research service…</p>
+          <div class="agent-note"><span class="sparkle">✦</span><span><strong>Four perspectives, one shortlist.</strong><br />Ideas are generated, web-researched, checked for feasibility, and ranked.</span></div>
         </div>
 
         <div class="results-panel" id="results">
@@ -84,11 +89,13 @@
             <div>
               <div class="section-kicker">02 / Your shortlist</div>
               <h2 id="results-title">A little inspiration</h2>
+              <p class="results-message" id="results-message" role="status"></p>
             </div>
-            <span class="result-count" id="result-count">6 ideas</span>
+            <span class="result-count" id="result-count">0 ideas</span>
           </div>
           <div id="idea-list" class="idea-list"></div>
-          <button class="secondary-button" id="more-ideas">Show me more ideas <span>↗</span></button>
+          <section class="research-sources" id="research-sources" aria-label="Research sources" hidden></section>
+          <button class="secondary-button" id="more-ideas" disabled>Generate another shortlist <span>↗</span></button>
         </div>
       </section>
 
@@ -97,8 +104,9 @@
         <h2>Good ideas need<br /><em>more than a spark.</em></h2>
         <div class="agent-grid">
           <article><span class="agent-number">01</span><h3>Ideator</h3><p>Connects your interests to problems that people and industries actually face.</p></article>
-          <article><span class="agent-number">02</span><h3>Researcher</h3><p>Looks across projects, papers, and open-source work to find useful signals.</p></article>
+          <article><span class="agent-number">02</span><h3>Researcher</h3><p>Searches the web for current projects, research, open datasets, and industry signals, then links the sources.</p></article>
           <article><span class="agent-number">03</span><h3>Reality check</h3><p>Pressure-tests scope, timeline, skills, and data before an idea reaches you.</p></article>
+          <article><span class="agent-number">04</span><h3>Curator</h3><p>Removes duplicates and ranks the strongest researched ideas for your preferences.</p></article>
         </div>
       </section>
 
