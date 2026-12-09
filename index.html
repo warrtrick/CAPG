@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find a capstone project worth building." />
+    <title>Capstone — Find a project worth building</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Capstone home"><span class="brand-mark">✦</span> capstone</a>
+      <nav aria-label="Main navigation">
+        <a href="#how-it-works">How it works</a>
+        <a href="#saved">Saved <span id="saved-count" class="nav-count">0</span></a>
+      </nav>
+      <button class="ghost-button" id="start-over">Start over</button>
+    </header>
+
+    <main id="top">
+      <section class="hero shell">
+        <div class="eyebrow"><span class="pulse-dot"></span> Your next big build starts here</div>
+        <h1>Find a capstone<br /><em>worth building.</em></h1>
+        <p class="hero-copy">A focused idea studio for IT and computer science students. Tell us what you care about and we’ll surface projects that are ambitious, useful, and actually doable.</p>
+      </section>
+
+      <section class="workspace shell" aria-label="Capstone idea generator">
+        <div class="form-panel card">
+          <div class="section-kicker">01 / Your direction</div>
+          <h2>Shape your search</h2>
+          <p class="muted">A few signals help our idea team find the right lane for you.</p>
+          <form id="idea-form">
+            <label for="interest">What are you curious about?</label>
+            <select id="interest">
+              <option value="any">Anything goes</option>
+              <option value="ai">AI & machine learning</option>
+              <option value="web">Web & mobile apps</option>
+              <option value="security">Cybersecurity</option>
+              <option value="data">Data & analytics</option>
+              <option value="iot">IoT & smart systems</option>
+            </select>
+
+            <label for="industry">Who should it help?</label>
+            <select id="industry">
+              <option value="any">Open to any industry</option>
+              <option value="education">Education</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="business">Business & productivity</option>
+              <option value="community">Community & public good</option>
+              <option value="environment">Environment</option>
+            </select>
+
+            <div class="form-row">
+              <div>
+                <label for="level">Your comfort level</label>
+                <select id="level">
+                  <option value="beginner">Learning the basics</option>
+                  <option value="intermediate" selected>Comfortable building</option>
+                  <option value="advanced">Ready for a challenge</option>
+                </select>
+              </div>
+              <div>
+                <label for="team">Team size</label>
+                <select id="team">
+                  <option value="solo">Solo</option>
+                  <option value="small" selected>2–3 people</option>
+                  <option value="large">4+ people</option>
+                </select>
+              </div>
+            </div>
+            <button class="primary-button" type="submit">Generate ideas <span>→</span></button>
+          </form>
+          <div class="agent-note"><span class="sparkle">✦</span><span><strong>Three perspectives, one shortlist.</strong><br />Ideas are generated, researched, and checked for feasibility.</span></div>
+        </div>
+
+        <div class="results-panel" id="results">
+          <div class="results-heading">
+            <div>
+              <div class="section-kicker">02 / Your shortlist</div>
+              <h2 id="results-title">A little inspiration</h2>
+            </div>
+            <span class="result-count" id="result-count">6 ideas</span>
+          </div>
+          <div id="idea-list" class="idea-list"></div>
+          <button class="secondary-button" id="more-ideas">Show me more ideas <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="how-it-works shell" id="how-it-works">
+        <div class="section-kicker">The thinking behind it</div>
+        <h2>Good ideas need<br /><em>more than a spark.</em></h2>
+        <div class="agent-grid">
+          <article><span class="agent-number">01</span><h3>Ideator</h3><p>Connects your interests to problems that people and industries actually face.</p></article>
+          <article><span class="agent-number">02</span><h3>Researcher</h3><p>Looks across projects, papers, and open-source work to find useful signals.</p></article>
+          <article><span class="agent-number">03</span><h3>Reality check</h3><p>Pressure-tests scope, timeline, skills, and data before an idea reaches you.</p></article>
+        </div>
+      </section>
+
+      <section class="saved-section shell" id="saved" aria-live="polite">
+        <div class="section-kicker">Your collection</div>
+        <h2>Saved ideas</h2>
+        <div id="saved-list" class="saved-list"><p class="empty-state">Save an idea to keep it here while you explore.</p></div>
+      </section>
+    </main>
+    <footer class="site-footer shell"><span>✦ capstone</span><span>Built for curious builders.</span></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
